@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Khalid Mohamed: an IT project management portfolio built from real startup work (project charter, RAID log, release and change control, stakeholder map).">
+<title>KeyProof PM portfolio | Khalid Mohamed</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column, a sticky section index, four document sections with tables. Dark monochrome by brand. */
+:root{
+  color-scheme:dark;
+  --ground:#0b0b0c;
+  --panel:#141416;
+  --rule:#2a2a2e;
+  --ink:#f2f2f3;
+  --muted:#a3a3a9;
+  --chip:#1e1e21;
+  --sans:"Geist",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"Geist Mono",ui-monospace,"SFMono-Regular",Consolas,monospace;
+}
+*{box-sizing:border-box}
+body{background:var(--ground);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:860px;margin:0 auto;padding-block:48px 80px;display:flex;flex-direction:column;gap:56px}
+header{display:flex;flex-direction:column;gap:14px}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.15;font-weight:600;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2{font-size:22px;font-weight:600;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h3{font-size:13px;font-family:var(--mono);font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0}
+p{margin:0;max-width:65ch}
+.lede{color:var(--muted);max-width:62ch}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--ground);border-bottom:1px solid var(--rule);
+  display:flex;flex-wrap:wrap;gap:4px 20px;padding-block:12px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--ground)}
+nav a{color:var(--muted);text-decoration:none;font-size:14px}
+nav a:hover,nav a:focus-visible{color:var(--ink)}
+a:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:2px}
+section{display:flex;flex-direction:column;gap:20px;scroll-margin-top:64px}
+.sec-head{display:flex;flex-direction:column;gap:6px;padding-top:20px;border-top:1px solid var(--rule)}
+.block{display:flex;flex-direction:column;gap:10px}
+.tbl{overflow-x:auto;border:1px solid var(--rule);border-radius:6px}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:560px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--rule)}
+th{font-weight:500;color:var(--muted);background:var(--panel);font-size:13px}
+tr:last-child td{border-bottom:0}
+td.k{white-space:nowrap;font-family:var(--mono);font-size:13px;color:var(--muted)}
+ul,ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;max-width:68ch}
+.ev{font-family:var(--mono);font-size:11.5px;background:var(--chip);border:1px solid var(--rule);border-radius:4px;padding:0 5px;color:var(--muted);white-space:nowrap}
+.gap{background:var(--panel);border:1px dashed var(--rule);border-radius:6px;padding:14px 16px;display:flex;flex-direction:column;gap:6px;color:var(--muted);font-size:14px}
+.gap strong{color:var(--ink);font-weight:500}
+.quote{font-size:18px;font-weight:500;max-width:60ch}
+.decide{background:var(--panel);border:1px solid var(--ink);border-radius:8px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.tabular{font-variant-numeric:tabular-nums}
+</style>
+
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="eyebrow">Portfolio · v3 · revised 19 Dec 2026</span>
+    <h1>KeyProof PM portfolio</h1>
+    <p class="lede">Four one-page artefacts from my work as co-founder and CTO of KeyProof, built from its real release pipeline, risk registers, roadmap and decision records. No prices, customer names or security details. KeyProof has no paying firms yet, and nothing here implies otherwise.</p>
+  </header>
+
+  <nav aria-label="Sections">
+    <a href="#charter">Charter</a><a href="#raid">RAID log</a><a href="#change">Change control</a><a href="#stakeholders">Stakeholder map</a>
+  </nav>
+
+  <section id="charter">
+    <div class="sec-head"><span class="eyebrow">1 of 4</span><h2>Project charter: KeyProof v1, build to public launch</h2></div>
+    <div class="block"><h3>Purpose</h3>
+      <p>Build an ID-verification and vehicle-hire evidence platform for independent UK vehicle hire firms: the hirer checks in, the operator's agreement is signed, and the record is sealed so it cannot be quietly changed later. v1 is in active development.</p></div>
+    <div class="block"><h3>Organisation</h3>
+      <div class="tbl"><table><tbody>
+        <tr><td class="k">Company</td><td>KeyProof Ltd, incorporated 11 July 2026</td></tr>
+        <tr><td class="k">My role</td><td>Co-founder and CTO. I decide what gets built, set the checks it has to pass, and approve what goes live. AI tools write most of the code</td></tr>
+        <tr><td class="k">How the build runs</td><td>I direct a set of AI coding and ops agents, set their rules and priorities, and start every production deploy myself</td></tr>
+        <tr><td class="k">Co-founder</td><td>Sole director; runs commercial work and outbound sales</td></tr>
+        <tr><td class="k">Work began</td><td>June 2026</td></tr>
+      </tbody></table></div></div>
+    <div class="block"><h3>Milestones, roadmap decided 4 Oct 2026, re-planned 19 Dec 2026</h3>
+      <div class="tbl"><table class="tabular"><thead><tr><th>Milestone</th><th>Planned</th><th>Status</th></tr></thead><tbody>
+        <tr><td>v1 product</td><td></td><td>In development</td></tr>
+        <tr><td>Foundation complete</td><td>31 Oct 2026</td><td>Partly: items needing a signature slipped, accepted on the record</td></tr>
+        <tr><td>Private Beta Proven</td><td>30 Nov 2026</td><td>Not met: no firm signed yet</td></tr>
+        <tr><td>Private beta</td><td>Begins Mon 4 January 2027 (free for firms until 6 April 2027)</td><td>Planned</td></tr>
+        <tr><td>Public launch</td><td>Planned April 2027</td><td>Planned</td></tr>
+      </tbody></table></div></div>
+    <div class="block"><h3>Scope</h3>
+      <p><strong>In:</strong> hirer check-in, ID check through a regulated provider (Stripe Identity), DVLA share-code capture with the gov.uk check recorded and never run by the product, signed agreement, sealed evidence record.</p>
+      <p><strong>Out, by design and written down as decision records:</strong> the product never judges damage or fault, never runs the DVLA check itself and never builds its own biometrics.</p></div>
+    <div class="block"><h3>Governance and constraints</h3>
+      <ul>
+        <li>Change control: staging first, CI the only path to production, and a deploy only I can start</li>
+        <li>Scope control, two written rules. Sept to Dec 2026: no major feature unless it fixes a live customer's pain, removes onboarding friction, lifts conversion or meets a real compliance or security need. Before launch: a new feature must be needed by a pilot, legal, security or reliability critical, core to the check-in, or blocking adoption</li>
+        <li>Risk: a register with owners, residual risk and verifiable closing conditions, reviewed weekly, plus a separate go/no-go register for the beta</li>
+        <li>Quality gate: 6,000+ automated tests on staging before anything deploys</li>
+        <li>Compliance baseline: ICO registration, PI and cyber insurance, Cyber Essentials certified 16 Nov 2026</li>
+        <li>No external funding; startup credit programmes only</li>
+      </ul></div>
+    <p class="lede">Honest position: pre-revenue, zero firms signed, no live subscription ever created.</p>
+  </section>
+
+  <section id="raid">
+    <div class="sec-head"><span class="eyebrow">2 of 4</span><h2>RAID log</h2></div>
+    <p class="lede">A summary of the two registers I keep: the KeyProof risk register (15 risks, weekly review, a closing condition anyone could check) and the beta go/no-go register of 28 Oct 2026. Security rows are left out on purpose.</p>
+    <div class="block"><h3>Risks</h3>
+      <div class="tbl"><table><thead><tr><th>ID</th><th>Risk</th><th>L / I</th><th>Response</th><th>Owner</th><th>Residual</th></tr></thead><tbody>
+        <tr><td class="k">R1</td><td>Launch without a paying firm: none signed yet</td><td class="k">M / H</td><td>Private beta begins January 2027, free for firms until 6 April 2027; co-founder runs outbound</td><td>Co-founder</td><td>High</td></tr>
+        <tr><td class="k">R2</td><td>One market, one network, one seller</td><td class="k">M / H</td><td>Sales sit with the founder whose network fits; researched prospect list, not bought</td><td>Co-founder</td><td>High</td></tr>
+        <tr><td class="k">R3</td><td>Founder concentration: each founder holds work the other cannot do</td><td class="k">M / H</td><td>Written handover docs, procedures and decision records</td><td>Both</td><td>High, accepted and reviewed</td></tr>
+        <tr><td class="k">R4</td><td>Legal paperwork not finished before a firm signs</td><td class="k">H / H</td><td>Hard gate: no signature and no live hirer money until it closes</td><td>Both</td><td>Open</td></tr>
+        <tr><td class="k">R5</td><td>A failing build reaches production</td><td class="k">H / H</td><td>Closed 27 Jul 2026: CI is the only deploy path</td><td>Khalid</td><td>Low to Medium</td></tr>
+        <tr><td class="k">R6</td><td>Copy overclaims what the product does, e.g. implying it runs the DVLA check</td><td class="k">M / H</td><td>Banned claim class, enforced by automated claim tests</td><td>Khalid</td><td>Low</td></tr>
+        <tr><td class="k">R7</td><td>Editing a sealed DPIA silently breaks its signature</td><td class="k">M / M</td><td>Never quote a signature count; edit only before signature or with both founders' knowledge</td><td>Khalid</td><td>Medium</td></tr>
+      </tbody></table></div></div>
+    <div class="block"><h3>Assumptions</h3>
+      <div class="tbl"><table><thead><tr><th>ID</th><th>Assumption</th><th>How it is tested</th></tr></thead><tbody>
+        <tr><td class="k">A1</td><td>Independent operators will swap paper for a digital check-in</td><td>Private beta from January 2027, then public launch planned April 2027</td></tr>
+        <tr><td class="k">A2</td><td>A regulated identity provider is the right governance answer, not in-house biometrics</td><td>Stripe Identity integrated and named on every record</td></tr>
+      </tbody></table></div></div>
+    <div class="block"><h3>Issues</h3>
+      <div class="tbl"><table><thead><tr><th>ID</th><th>Issue</th><th>Resolution</th><th>Status</th></tr></thead><tbody>
+        <tr><td class="k">I1</td><td>27 Jul 2026: making CI the only deploy path broke the signed-in apps for about 20 minutes</td><td>Fixed the same day. Lesson recorded: a green build and a "ready" status do not prove a page loads; one HTTP request would have</td><td>Closed</td></tr>
+        <tr><td class="k">I2</td><td>13/14 Aug 2026: a release reached production through a second AI session sharing one checkout, defeating a hold</td><td>Root cause a process gap, not a bug. Every AI agent now works in its own worktree; a hold is enforced by the person holding it</td><td>Closed</td></tr>
+      </tbody></table></div></div>
+    <div class="block"><h3>Dependencies</h3>
+      <div class="tbl"><table><thead><tr><th>ID</th><th>Dependency</th><th>Committed or a wish?</th></tr></thead><tbody>
+        <tr><td class="k">D1</td><td>Solicitor review of the operator agreement</td><td>Tracked as committed or "still only a wish" in the go/no-go register, with a decision date</td></tr>
+        <tr><td class="k">D2</td><td>Stripe Identity for the ID check</td><td>In place</td></tr>
+        <tr><td class="k">D3</td><td>Insurance and ICO registration</td><td>In force</td></tr>
+      </tbody></table></div></div>
+    <div class="block"><h3>Decisions</h3>
+      <div class="tbl"><table><thead><tr><th>Date</th><th>Decision</th></tr></thead><tbody>
+        <tr><td class="k">26 Aug 2026</td><td>Sept to Dec build rule: only customer, onboarding, conversion or compliance work</td></tr>
+        <tr><td class="k">4 Oct 2026</td><td>Launch moved to 4 Jan 2027, with four phase gates and a feature entry rule</td></tr>
+        <tr><td class="k">19 Dec 2026</td><td>Re-planned: private beta begins January 2027, public launch planned April 2027</td></tr>
+        <tr><td class="k">18 Oct 2026</td><td>Only I start a production deploy</td></tr>
+        <tr><td class="k">28 Oct 2026</td><td>"Go" for the beta defined: applications, onboarding and demo hires on staging; no signature or live hirer money until legal and money risks close</td></tr>
+      </tbody></table></div></div>
+  </section>
+
+  <section id="change">
+    <div class="sec-head"><span class="eyebrow">3 of 4</span><h2>Release and change control</h2></div>
+    <p class="quote">CI is the only path to production, every change goes through staging first, and only I start a production deploy</p>
+    <div class="block"><h3>KeyProof release flow</h3>
+      <div class="tbl"><table><thead><tr><th>Step</th><th>What happens</th><th>Gate</th></tr></thead><tbody>
+        <tr><td class="k">1 Change</td><td>A feature branch, one concern per change</td><td>Automated checks on every push</td></tr>
+        <tr><td class="k">2 PR to staging</td><td>Squash-merged, then checked on staging</td><td>PR required, checks green, branch up to date</td></tr>
+        <tr><td class="k">3 Staging</td><td>The batched release candidate is checked as a whole, on test data only</td><td>Full suite, 6,000+ tests</td></tr>
+        <tr><td class="k">4 Readiness</td><td>A separate AI review session reads the release kit and gives a verdict</td><td>December candidate: "ready with fixes", two must-fix findings caught before release day</td></tr>
+        <tr><td class="k">5 Release PR</td><td>Staging to production as a merge commit</td><td>Checks green again</td></tr>
+        <tr><td class="k">6 Production</td><td>I start the deploy myself; no AI session can</td><td>No other route exists</td></tr>
+        <tr><td class="k">7 Back-merge</td><td>Production merged back into staging the same day</td><td>Keeps the branches from drifting</td></tr>
+      </tbody></table></div>
+      <p>Hotfix and rollback routes are written down, and force pushes are refused on both branches.</p></div>
+    <div class="block"><h3>Who does what (RACI, new, drawn for this portfolio)</h3>
+      <p class="lede">Drawn from the release pipeline document; no RACI existed before. R does it, A answers for it, C is consulted, I is informed.</p>
+      <div class="tbl"><table><thead><tr><th>Activity</th><th>Khalid</th><th>AI coding agents</th><th>Co-founder</th></tr></thead><tbody>
+        <tr><td>Decide what is built</td><td class="k">A, R</td><td class="k">C</td><td class="k">C</td></tr>
+        <tr><td>Write the change and its tests</td><td class="k">A</td><td class="k">R</td><td></td></tr>
+        <tr><td>Merge to staging</td><td class="k">A</td><td class="k">R</td><td></td></tr>
+        <tr><td>Readiness review</td><td class="k">A</td><td class="k">R</td><td></td></tr>
+        <tr><td>Start the production deploy</td><td class="k">A, R</td><td></td><td class="k">I</td></tr>
+        <tr><td>Incident and rollback</td><td class="k">A, R</td><td class="k">R</td><td class="k">I</td></tr>
+      </tbody></table></div>
+      <p>The automated suite is the gate, not anyone's memory. A second human approver is deliberately not required: on a two-person team where one founder writes the code it would not be a real control, and the reason is written down.</p></div>
+    <div class="block"><h3>When it failed, and what changed</h3>
+      <ul>
+        <li>27 Jul 2026: the change that made CI the only deploy path broke the signed-in apps for about 20 minutes. Lesson: a green build does not prove a page loads</li>
+        <li>13/14 Aug 2026: a release reached production through a second AI session sharing one checkout. Now every AI agent works in its own worktree, and a hold is enforced by the person holding it</li>
+      </ul></div>
+    <div class="block"><h3>Home lab: ITIL-style change register</h3>
+      <p>Separate from KeyProof: my home lab, run as an IT service. 159 changes logged from 8 to 19 Dec 2026: 125 Normal (my yes first), 17 Standard (pre-approved routine), 17 Emergency (fix now, review after). Every row has why, risk, backout, approval and result, and Normal and Emergency changes get a post-implementation review. Many of the changes are carried out by AI ops agents under my approval.</p></div>
+  </section>
+
+  <section id="stakeholders">
+    <div class="sec-head"><span class="eyebrow">4 of 4</span><h2>Stakeholder map</h2></div>
+    <div class="block"><h3>Influence and interest</h3>
+      <div class="tbl"><table><thead><tr><th></th><th>Lower interest</th><th>High interest</th></tr></thead><tbody>
+        <tr><td class="k">High influence</td><td>ICO; Cyber Essentials assessor</td><td>Co-founder and sole director; Khalid as CTO</td></tr>
+        <tr><td class="k">Lower influence</td><td>Startup programmes; UWL Westmont Enterprise Hub</td><td>Independent hire firms (target customers, none signed); hirers</td></tr>
+      </tbody></table></div></div>
+    <div class="block"><h3>Register</h3>
+      <div class="tbl"><table><thead><tr><th>Stakeholder</th><th>Role</th><th>What they need</th><th>How engaged</th></tr></thead><tbody>
+        <tr><td>Khalid</td><td>Co-founder and CTO</td><td>A product that passes its own checks</td><td>Decides what is built, sets the gates, starts every production deploy</td></tr>
+        <tr><td>Co-founder</td><td>Sole director; commercial and outbound</td><td>Something to sell, and plain-English status</td><td>Shared internal operations app with release health; owner of commercial and company risks</td></tr>
+        <tr><td>AI coding and ops agents</td><td>Write most of the code and carry out lab changes</td><td>Clear rules and priorities</td><td>I direct them, set their rules and approve what goes live</td></tr>
+        <tr><td>Hire firms</td><td>Target customers; none signed; private beta begins January 2027</td><td>Evidence that stands up when a hire goes wrong</td><td>Outbound calls by the co-founder ahead of the beta</td></tr>
+        <tr><td>Hirers</td><td>Complete the check-in</td><td>A quick check, clear on what is stored</td><td>DPIAs before build</td></tr>
+        <tr><td>Stripe Identity</td><td>ID check provider</td><td>Correct integration</td><td>Named on every record</td></tr>
+        <tr><td>Insurer</td><td>PI and cyber cover in force</td><td>Honest risk disclosure</td><td>Policy placed by the co-founder</td></tr>
+        <tr><td>ICO</td><td>Regulator; registered</td><td>Lawful processing</td><td>Registration and DPIAs</td></tr>
+        <tr><td>Cyber Essentials assessor</td><td>Certified 16 Nov 2026</td><td>Baseline controls</td><td>Recertify by Nov 2027</td></tr>
+        <tr><td>Westmont Enterprise Hub</td><td>UWL incubation membership</td><td>Engaged founders</td><td>Members since Nov 2026</td></tr>
+      </tbody></table></div></div>
+    <div class="block"><h3>How decisions reach the co-founder</h3>
+      <p>Escalations to the founders state the decision needed, the options and a recommendation, each with a date by which it has to be made, and the decision is written into the register.</p></div>
+  </section>
+
+  
+</div>
+</body>
+</html>
